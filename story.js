@@ -118,7 +118,11 @@
     if (!choice) return;
 
     const sleep = choice.querySelector('[data-choice="sleep"]');
-    if (sleep && matchMedia("(hover: none) and (pointer: coarse)").matches) sleep.disabled = true;
+    const ua = navigator.userAgent;
+    const isPhone = /Android|iPhone|iPad|iPod|Mobi/i.test(ua)
+      || matchMedia("(pointer: coarse)").matches
+      || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (sleep && isPhone) sleep.disabled = true;
 
     choice.addEventListener("click", (e) => {
       const card = e.target.closest(".choice-card");
