@@ -11,7 +11,7 @@
     unknown: { name: "???",   cls: "unknown" },
     you:     { name: "Регіс (Ви)", cls: "regis" },
     regis:   { name: "Регіс (Ви)", cls: "regis" },
-    mist:    { name: "Mist (оповідач)",  cls: "mist" },
+    mist:    { name: "Mist",  cls: "mist" },
   };
 
   const clean = (el) => el.textContent.replace(/\s+/g, " ").trim();
