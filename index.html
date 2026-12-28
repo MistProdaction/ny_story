@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>???</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="intro.js" defer></script>
+  <script src="story.js" defer></script>
+</head>
+<body>
+  <main id="stage" aria-live="polite"></main>
+  <p id="hint" class="hint" aria-hidden="true"></p>
+
+  <section id="script" hidden>
+    <p data-who="unknown">Чув, МОГЧ хоче піти на п'ятимісячну відпустку...</p>
+    <p data-who="unknown">Шкода, напевно...</p>
+    <p data-who="you">А ти хто? Невже хтось з ОВЕХ?!</p>
+    <p data-who="mist">Ні, я Mist... Я не з ОВЕХ, просто побачив, що Ви засмутилися і вирішив підняти Вам настрій</p>
+    <p data-who="mist">Якщо Ви боїтеся, що нас підслухає СБУ, то не хвилюйтеся, пане Регісе, я додав ту кнопку тільки Вам...</p>
+
+    <div data-who="mist" data-type="choice">
+      <p>Ну, як би там не було, хочете ще якогось інтертейменту щоб відволіктися від поганої новини?</p>
+
+      <div data-option>
+        <p data-who="regis">Так! Так! Так!</p>
+        <p data-who="mist">Ого, вона Вас прям так засмутила...</p>
+      </div>
+      <div data-option>
+        <p data-who="regis">Так...</p>
+        <p data-who="mist">Все буде добре, не переймайтеся...</p>
+      </div>
+      <div data-option>
+        <p data-who="regis">НІ</p>
+        <p data-who="mist" data-after="close">Ну окей, тоді не буду Вас відволікати🙂</p>
+      </div>
+    </div>
+
+    <p data-who="mist">Хочеш, розкажу одну історію?</p>
+    <p data-who="regis">Ну, давай...</p>
+    <p data-who="mist">Тоді рекомендовано взяти какао і вмоститися під тепленькою ковдрою, щоб казочку було приємніше читати</p>
+    <p data-who="regis">НІ. А можна без цього? Я ж не якась мала дитина?</p>
+    <p data-who="mist">Ну, як знаєте, то просто була рекомендація...</p>
+    <p data-who="mist" data-ask="start" data-yes="Так" data-no="НІ">Так що, мені можна починати?</p>
+  </section>
+
+  <main id="story" class="story" hidden>
+    <div class="dialogue">
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Одного прекрасного зимового дня Максим зайшов в кабінет генерала Черешні.</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Доброго дня, можна зайти?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Так, звісно.</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Чому прийшов?</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Пам'ятаєте мій минулий законопроект про покращення МОГЧ?</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Ну там покращити дизайн рапортів і хоча б інколи влаштовувати якісь двіжі?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Ех, пам'ятаю перший законопроект... пам'ятаю, як Записуваченко запропонував робити допити публічними...</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Так, на жаль, я пам'ятаю ТВІЙ законопроект... і до чого ти ведеш?</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Так от, що якщо ми прикрасимо наш офіс?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Знаєш, як би я погано не ставився до всих змін, проте ця прикольна... напевно...</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Проте як і з чого ти зібрався прикрашати офіс?</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Після цього у Максима з'явилася якась небачена іскра в очах і він почав розповідати Черешні про ідею свого прикрашання офісу. Пояснення тривало 2 години, за які, Черешня думав про те, щоб забрати свої слова назад і заборонити прикрашати офіс, проте все ж стримував себе. Потім, коли Максим все ж договорив, то Черешня швидко погодився, бо вже втомився слухати цю балакучу дитину... (до речі, чому в Міністерстві працюють діти?)</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Добре Максиме, я ще обдумаю Вашу пропозицію і потім складу список того, хто що буде робити.</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Серйозно? Дякую, генерале.</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Та йди вже.</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Наступного дня Черешня скинув в чат, хто що має робити і призначив Максима відповідальним за це все.</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>А як це бути відповідальним?</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Ну, стежити щоб робота виконувалася і пташечки співали</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Кхм, так от, Максим виконував роботу чудово: кожен день писав Черешні доповідь про те, хто що робив... і якщо хтось був як Допитенко і нічого не робив, то Черешня викликав до себе в кабінет, де хрюкав на них (на Допитенка це не діяло і він все одно нічого не робив...)</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Проте в один із днів Максим помітив дещо дивне: це трішки від того, що він пропонував Черешні. Після того, як Максим повідомив це Черешні, він сказав:</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Максиме, я робив все так, як Ви сказали. Можливо, Вам здається, Ви коли останній раз добре спали?</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Десь два тижні тому, якраз тоді, коли ми почали займатися прикрашанням...</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Можливо Вам треба менше перейматися про це...</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Ну, можливо...</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Проте в ніч перед вечіркою Черешня зайшов в офіс і під час роботи побачив, що щось димиться. Черешня тут же ж вимкнув всі гірлянди з рІзЄток і почав їх роздивлятися, потім роздивився упаковку... там дрібним шрифтом було написано "З любов'ю від ОВЕХ". Черешня прорахувався... проте де? Це ж він все купував... як ОВЕХ могли перехопити посилку? Над цим питанням Черешня сказав, що подумає пізніше і зателефонував Максиму:</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Максиме, вибачте, проте Ви все ж були праві. З прикрасами дійсно щось не те...</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Що вже сталося?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Гірлянди ледь не згоріли. Я подивився на упакування, а там було написано "З любов'ю від ОВЕХ"</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Я гадаю, що ОВЕХ ще десь залишили нам "підарунок на Новий рік"</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>І що нам робити? Відміняти свято?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Воу, хлопче, це загучні слова...</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Перенести?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>А це якесь грубе...</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Так, а що ви пропонуєте?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Не забувай, що я не просто так генерал... ми вдвох за ніч все зробимо</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>СТОП, ЩО?! ЧЕРЕШНЕ, ВИ КОЛИ В ОСТАНІЙ РАЗ ДОБРЕ СПАЛИ?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Знаю, це звучить божевільно, проте... проте хоч щось та й зробимо...</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Ну добре, ти поки збирайся й біжи в офіс, а я подивлюся, може ще знайду якийсь "підарунок"</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Ну власне...</p>
+        </div>
+        <p class="stage">*Двері відкриваються*</p>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>… я вже тут</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Йой... а я якось недооцінив тебе...</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Оце я розумію, справжній робітник року.</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Тоді давай разом пошукаємо "підарунки"</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Генерал Черешня з Максимом дуже довго шукали пастки від ОВЕХ і знайшли всі: ялинкові іграшки у середині яких були жучки, а також всередині сніговика (який був заввишки в 2 метри) була бомба, яка мала зірватися рівно 01.01.2027 в 00:00</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Фух, ну наче все...</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Тож, нам за 4 години десь роздобути нові гірлянди, зліпити сніговика і прибрати жучки..</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Проте Черешне, коли гірлянди почали трішки диміти, то з'явилися чорні плями на стіні...</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Бляха... Сніговика поки що відкинемо, він не дуже то й важливий</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>В сенсі? Це ж двометровий сніговик... Ви знаєте, скільки ми його робили?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>МАКСИМЕ! Я ТУТ ГЕНЕРАЛ!</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Я маю здогадку, де можуть бути гірлянди, а Ви займіться жучками...</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Оскільки закривати в офісі я Вас не хочу (може Вам треба буде щось терміново дома зробити, я не знаю), то ось Вам ключі</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Незнайомцям двері не відкривати... зрозуміло?</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Так</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Чудово. Не вистачало, щоб ще якісь проблеми з'явилися...</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Максим дуже довго розбирався, як акуратно зняти підвіс і зрештою придумав. В середині були справжні маленькі чорні жуки, які мали на спинах диктофони . Перший жук, якого знайшов Максим, вистрибнув і почав дуже швидко бігти від нього. Проте жук все ж був ліквідованим... Далі Максим вже їх не роздивлявся і відразу кидав у банку.</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Коли Максим закінчив, то Черешня вже повернувся з гірляндами:</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Максиме, це я, Черешня. Відкрийте мені двері</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>А звідки мені знати, що Ви не ОВЕХківский клон?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Боже, Максиме, як же ж смішно. А тепер відкрийте мені двері, ми маємо трішки більше ніж дві з половиною години...</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Я Вам не вірю, шановний пане Незнайомцю</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Задам Вам пару питань, на які знає тільки справжній Черешня</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Боже, Максиме, ти серйозно?</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Перше питання: коли з'явився МОГЧ?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>5 серпня в 15:00</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Що ж, Ви маєте знати цю дату... Саме тоді Ви почали за нами слідкувати, хіба ні?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Що?! Ні, я не...</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Друге питання: ким працює Інсомнія?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>БЛЯХА, МАКСИМЕ, З МЕНЕ ДОСИТЬ ЦЬОГО</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>АГА, тобто Ви не справжній</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Знаєш що? Справжній Черешня сам знає недолік в цій системі дверей, тому...</p>
+        </div>
+        <p class="stage">*Щось клацнуло*</p>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Йой і справді... пробачте</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Та нічого, ти ж виконував наказ...</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>А чому замість гірлянди Ви принесли валізу?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Власне у валізі і є гірлянда... просто вирішив переконатися, що ОВЕХ точно нічого не зроблять цього разу...</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>А код Ви хоч пам'ятаєте?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Звісно ж так, мені дали листочок з кодом, він десь... ні, може десь тут...</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Бляха, ті жуки з ОВЕХ все ж вкрали листочок з кодом...</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>І що нам тепер робити?</p>
+        </div>
+    </div>
+
+    <section class="choice" id="choice" aria-label="Що робити далі">
+      <button class="choice-card" type="button" data-choice="break">
+        <span class="choice-title">Зламати валізу</span>
+        <span class="choice-text">В цій історії з'явиться дехто, кого Ви будете раді побачити, пане Регісе</span>
+      </button>
+      <button class="choice-card" type="button" data-choice="sleep">
+        <span class="choice-title">Поспати</span>
+        <span class="choice-text">Максим засинає, а Ви допоможете йому згадати код...🤫</span>
+        <span class="choice-badge">Рекомендовано</span>
+      </button>
+    </section>
+
+    <div class="dialogue" id="after-break" hidden>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>А якщо просто зламати валізу?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Проте як?</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Не знаю... Давайте викличемо пана Регіса? Він сильний і легко її зламає</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Проте треба не проговоритися, чому ми це робимо...</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Добре...</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Черешня зателефонував пану Регісу, швидко пояснив проблему і він прибіг через 5 хвилин</p>
+        </div>
+        <div class="line">
+          <span class="speaker regis">Пан Регіс</span>
+          <p>Стук-стук, Черешне, можете мені відкрити двері?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>А як мені знати, що Ви не клон, зроблений ОВЕХ?</p>
+        </div>
+        <div class="line">
+          <span class="speaker regis">Пан Регіс</span>
+          <p>Черешне, це справжній я, чесно</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Одних слів недостатньо, пане Регісе… Ви знаєте що робити)</p>
+        </div>
+        <div class="line">
+          <span class="speaker regis">Пан Регіс</span>
+          <p>Ех, добре... НІ</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Що-що? Я просто не дуже розчув</p>
+        </div>
+        <div class="line">
+          <span class="speaker regis">Пан Регіс</span>
+          <p>ЧЕРЕШНЕ, Я СКАЗАВ ТВЕРДЕ НІ</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Хм… таке міг сказати тільки справжній пан Регіс, проте я не вірю...</p>
+        </div>
+        <div class="line">
+          <span class="speaker regis">Пан Регіс</span>
+          <p>ЧЕРЕШНЕ!</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Та я жартую.</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Черешня відчинив двері панові Регісу. Потім Максим дав йому валізу і він з усією силою гепнув по підлозі. Валіза трішки відкрилася, тому Регіс далі доламав її руками</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Оце Ви машина...</p>
+        </div>
+        <div class="line">
+          <span class="speaker regis">Пан Регіс</span>
+          <p>Це все?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Так...</p>
+        </div>
+        <div class="line">
+          <span class="speaker regis">Пан Регіс</span>
+          <p>І я оце значить вночі вставав тільки заради якоїсь валізи в якої в середині якісь гірлянди?!</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Ну, виходить, що так... просто з минулими гірляндами дещо сталося і я взяв нові...</p>
+        </div>
+        <div class="line">
+          <span class="speaker regis">Пан Регіс</span>
+          <p>Якого тоді дідька ці гірлянди в середині якоїсь валізи?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Пане Регісе, віддаю наказ заспокоїтися, забути все те, що Ви бачили і піти далі у ліжко дивитися свої солодкі-пресолодкі сни</p>
+        </div>
+        <div class="line">
+          <span class="speaker regis">Пан Регіс</span>
+          <p>Добре...</p>
+        </div>
+        <div class="line gap">
+          <span class="speaker maksym">Максим</span>
+          <p>Так, а тепер що ми будемо робити?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Повісити цю бісову гірлянду</p>
+        </div>
+    </div>
+
+    <div class="dialogue" id="after-sleep" hidden>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Черешне, давайте поспимо?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Що? Хлопче, ти зовсім здурів? В нас немає на це часу.</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Тоді Ви будете не проти, якщо я трішки посплю, а Ви будете згадувати код?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Добре... Проте я тебе розбуджу через годину, бо шо це ти таке собі позволяєш?</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Дякую. Черешне, Ви найкращий гене... <em class="sfx">*звуки позіхання🥱*</em></p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>… генерал у світі</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>І так Максим заснув, а Черешня злився, бо не знав, що робити далі. В якийсь момент навіть думав, як сказати Міністерству, що він їх підвів...</p>
+        </div>
+        <div class="line" data-gone="game">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Проте, пане Регісе, давайте допоможемо Максимові в його сні</p>
+        </div>
+        <div class="game-block" id="game-block" data-checkpoint="sleep" data-gone="game">
+          <p class="note">(якщо Ви не знали, то при перезавантаженні/виході Ви будете на тому ж місці, де й були)</p>
+          <a class="btn" id="game-link" href="https://drive.google.com/drive/folders/1jWPH72dFKZIuPIYmzEN6xYwzYYbbuGC8?usp=sharing" target="_blank" rel="noopener">Подивитися сон</a>
+          <p class="note">(тільки для ПК)</p>
+          <button class="btn btn-quiet" id="dream-continue" type="button" hidden>Продовжити</button>
+        </div>
+    </div>
+
+    <div class="dialogue" id="sleep-dream" hidden>
+        <p class="stage gap">Після міцного сну...</p>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Ооооой, Черешне, такий прикольний сон мені присни...</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Черешне? ЧЕРЕШНЕ, ВИ ДЕ?</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Максим довго гукав і шукав Черешню, потім зрозумівши, що він пішов з офісу... проте чому? З цим питанням Максим зателефонував Черешні:</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Черешне Ви де? Чому Ви покинули офіс?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Максиме, треба змиритися, що все пропало і за годину ми не встигнемо нічого зробити... це я провинився з паролем, пробачте</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Що? Черешне, я маю одне припущення яким може бути код...</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Як знаєте, валіза на столі в моєму кабінеті. Не думаю, що у Вас щось вийде...</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Максим пішов в офіс Черешні і побачив валізу на якій красувався замок з паролем... Допоможете йому вписати код?</p>
+        </div>
+        <div class="code-box" id="code-box">
+          <label class="code-label" for="code-input">Введіть код</label>
+          <div class="code-row">
+            <input id="code-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="9">
+            <button class="btn" id="code-submit" type="button">Відкрити</button>
+          </div>
+          <p class="code-msg" id="code-msg" role="status" aria-live="polite"></p>
+        </div>
+    </div>
+
+    <div class="dialogue" id="sleep-success" hidden>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>ЧЕРЕШНЕ, Я ВІДКРИВ ВАЛІЗУ</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>ШО? А... А ЯК?</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Треба було і Вам поспати, Черешне)</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Вже біжу в офіс</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Черешня як наче та щаслива мала дитина, біг до офісу як міг тільки міг</p>
+        </div>
+    </div>
+
+    <div class="dialogue" id="story-main" hidden>
+        <div class="line gap">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Після цього наші герої ще деякий час займалися прикрашанням офісу. Максим вішав гірлянди, а Черешня командував:</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Вище і трішки лівіше. Ні, тепер нижче трішки...</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Черешне, я вже 15 хвилин вішаю якусь гірлянду... Ви знущаєтеся з мене?</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Хлопче, не задавай дурних питань і вішай бісову гірлянду... трішечки вище, до речі</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Потім, Черешня вирішив, що чорні плями на стіні можна замаскувати вже після свят.</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Нарешті вони змогли трохи відпочити. Черешня пішов додому спатки, а Максим стояв на варті, щоб ОВЕХ ще чогось не вчинили (Черешня все ж змусив його ще попрацювати😄)</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Працівники поступово почали збиратися на святкування. Дехто прийшов раніше, щоб допомогти з останніми приготуваннями, а дехто, як завжди, з'явився в останню хвилину (точно не Допитенко).</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Черешня, оглянувши офіс, залишився цілком задоволеним результатом. Звісно, не все вийшло так, як планувалося, проте після нічних пригод це вже було справжнім досягненням.</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Коли всі нарешті зібралися, генерал вирішив розпочати святкування, а потім він заявив:</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Я ледь не забув, що я ще готував деяке відео для цієї вечірки, щоб згадати всі наші успіхи та провали</p>
+        </div>
+        <div class="screen-actions">
+          <button class="btn" id="screen-btn" type="button" aria-haspopup="dialog">Подивитися на екран</button>
+        </div>
+    </div>
+
+    <div class="dialogue" id="after-screen" hidden>
+        <div class="line">
+          <span class="speaker dopyt">Допитенко</span>
+          <p>Черешне, що це?</p>
+        </div>
+        <div class="line">
+          <span class="speaker mist">Mist (оповідач)</span>
+          <p>Черешня подивився на Максима, який вже дивився на нього...</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Не знаю, проте у нас точно нічого такого не було</p>
+        </div>
+        <div class="line">
+          <span class="speaker maksym">Максим</span>
+          <p>Можливо ми не єдині, з ким "воює" ОВЕХ і вони просто помилилися...</p>
+        </div>
+        <div class="line">
+          <span class="speaker cherry">Черешня</span>
+          <p>Так, до речі, цілком можливо...</p>
+        </div>
+        <div class="the-end" aria-label="Кінець">
+          <span class="the-end-line"></span>
+          <span class="the-end-text">Кінець</span>
+        </div>
+    </div>
+  </main>
+
+  <dialog class="oveh-modal" id="oveh-modal" aria-labelledby="oveh-org">
+    <div class="laptop">
+      <div class="lid">
+        <span class="cam" aria-hidden="true"></span>
+        <div class="screen">
+          <div class="desk">
+            <div class="win">
+              <div class="win-bar" aria-hidden="true">
+                <span class="win-dots"><i></i><i></i><i></i></span>
+                <span class="win-name">ОВЕХ — повідомлення</span>
+              </div>
+              <div class="win-body">
+                <p class="oveh-org" id="oveh-org">ОВЕХ - Організація Всесвітньої Ентропії і Хаосу</p>
+
+                <p class="oveh-text">Вітаю Вас з поточною перемогою. Проте в слідуючі рази Ви будете програвати, ахахах</p>
+
+                <p class="oveh-title">Деталі операції:</p>
+                <dl class="oveh-details">
+                  <div><dt>Статус:</dt><dd>Провалено (майже спрацювало)</dd></div>
+                  <div><dt>Оцінка операції:</dt><dd>13/15 (в рази краще ніж СБВНФ)</dd></div>
+                  <div><dt>Наступна операція:</dt><dd>Вже планується</dd></div>
+                  <div><dt>Рівень загрози:</dt><dd class="threat">Високий</dd></div>
+                </dl>
+
+                <button class="btn oveh-close" type="button" data-close>Перестати дивитися на екран</button>
+              </div>
+            </div>
+          </div>
+          <div class="taskbar" aria-hidden="true">
+            <span class="tb-right"><span class="tb-sys">Wi-Fi</span><span class="tb-sys">100%</span><span class="tb-clock">00:01<br>01.01.2027</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
