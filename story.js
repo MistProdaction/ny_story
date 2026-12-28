@@ -117,6 +117,9 @@
     const choice = $("choice");
     if (!choice) return;
 
+    const sleep = choice.querySelector('[data-choice="sleep"]');
+    if (sleep && matchMedia("(hover: none) and (pointer: coarse)").matches) sleep.disabled = true;
+
     choice.addEventListener("click", (e) => {
       const card = e.target.closest(".choice-card");
       if (!card || choice.classList.contains("done")) return;
@@ -305,13 +308,12 @@
     let shownAfter = false;
 
     function onClosed() {
+      document.documentElement.classList.remove("screen-open");
       if (shownAfter || !after) return;
       shownAfter = true;
       state.screen = true; save();
-      reveal(after);
-      setTimeout(() => {
-        after.scrollIntoView({ behavior: reduce() ? "auto" : "smooth", block: "center" });
-      }, 150);
+      after.hidden = false;
+      window.addEventListener("scroll", () => reveal(after), { once: true, passive: true });
     }
 
     function close() {
@@ -328,7 +330,16 @@
       modal.addEventListener("animationend", onEnd);
     }
 
-    btn.addEventListener("click", () => { if (!modal.open) modal.showModal(); });
+    btn.addEventListener("click", () => {
+      if (modal.open) return;
+      document.documentElement.classList.add("screen-open");
+      modal.showModal();
+    });
+    modal.addEventListener("close", () => document.documentElement.classList.remove("screen-open"));
+    modal.addEventListener("touchmove", (e) => {
+      const box = e.target.closest(".win-body, .desk");
+      if (!box || box.scrollHeight <= box.clientHeight) e.preventDefault();
+    }, { passive: false });
     modal.querySelector("[data-close]").addEventListener("click", close);
     modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
     modal.addEventListener("cancel", (e) => { e.preventDefault(); close(); });

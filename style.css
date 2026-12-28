@@ -829,3 +829,21 @@ html::-webkit-scrollbar { display: none; }
   .lid { padding: 0; border: 0; border-radius: 0; }
   .cam { display: none; }
 }
+
+.story .choice-card:disabled {
+  border: 2px dashed #2b2f38;
+  background: rgba(255, 255, 255, 0.02);
+  opacity: 0.45;
+  filter: grayscale(1);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.story .choice-card:disabled .choice-badge::before { content: "🔒 "; }
+
+html.story-mode.screen-open,
+html.story-mode.screen-open body { overflow: hidden; }
+
+.oveh-modal,
+.oveh-modal .desk,
+.oveh-modal .win-body { overscroll-behavior: contain; }
