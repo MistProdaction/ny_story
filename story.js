@@ -119,7 +119,11 @@
     const isPhone = /Android|iPhone|iPad|iPod|Mobi/i.test(ua)
       || matchMedia("(pointer: coarse)").matches
       || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-    if (sleep && isPhone) sleep.disabled = true;
+    if (sleep && isPhone) {
+      sleep.disabled = true;
+      const badge = sleep.querySelector(".choice-badge");
+      if (badge) badge.textContent = "Тільки на ПК";
+    }
 
     choice.addEventListener("click", (e) => {
       const card = e.target.closest(".choice-card");
