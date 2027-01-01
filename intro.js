@@ -237,7 +237,6 @@
     document.body.classList.add("closing");
     await wait(1500);
     window.close();
-    setTimeout(() => location.replace("about:blank"), 200);
   }
 
   function advance() {

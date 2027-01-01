@@ -42,7 +42,9 @@ html.story-mode body { background: var(--story-bg); }
 
 #stage.out { opacity: 0; }
 
-body.closing { animation: blackout 1.4s ease forwards; }
+html:has(body.closing),
+body.closing { background: #000; transition: none; }
+body.closing .scene { animation: blackout 1.4s ease forwards; }
 @keyframes blackout { to { opacity: 0; } }
 
 .scene {
@@ -782,6 +784,8 @@ html.story-mode body {
 }
 
 .story .game-block[hidden] { display: none; }
+.story .code-box[hidden] { display: none; }
+.story #id-box { align-self: stretch; }
 
 html { scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
@@ -847,3 +851,6 @@ html.story-mode.screen-open body { overflow: hidden; }
 .oveh-modal,
 .oveh-modal .desk,
 .oveh-modal .win-body { overscroll-behavior: contain; }
+
+.story .encore { display: flex; justify-content: center; margin-top: 2rem; }
+.encore-stage { z-index: 20; background: #000; }

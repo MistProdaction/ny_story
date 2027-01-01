@@ -7,10 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=7">
   <script>document.documentElement.classList.add("js");</script>
-  <script src="intro.js?v=3" defer></script>
-  <script src="story.js?v=3" defer></script>
+  <script src="intro.js?v=5" defer></script>
+  <script src="story.js?v=5" defer></script>
+  <script src="outro.js?v=3" defer></script>
 </head>
 <body>
   <main id="stage" aria-live="polite"></main>
@@ -529,7 +530,15 @@
         <div class="game-block" id="game-block" data-checkpoint="sleep" data-gone="game">
           <p class="note">(якщо Ви не знали, то при перезавантаженні/виході Ви будете на тому ж місці, де й були)</p>
           <a class="btn" id="game-link" href="https://drive.google.com/drive/folders/1jWPH72dFKZIuPIYmzEN6xYwzYYbbuGC8?usp=sharing" target="_blank" rel="noopener">Подивитися сон</a>
-          <button class="btn btn-quiet" id="dream-continue" type="button" hidden>Продовжити</button>
+          <button class="btn btn-quiet" id="dream-continue" type="button">Я пройшов</button>
+          <div class="code-box" id="id-box" hidden>
+            <label class="code-label" for="id-input">Введіть свій ID (playerId з файлу)</label>
+            <div class="code-row">
+              <input id="id-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40">
+              <button class="btn" id="id-submit" type="button">Підтвердити</button>
+            </div>
+            <p class="code-msg" id="id-msg" role="status" aria-live="polite"></p>
+          </div>
         </div>
     </div>
 
@@ -670,6 +679,9 @@
         <div class="the-end" aria-label="Кінець">
           <span class="the-end-line"></span>
           <span class="the-end-text">Кінець</span>
+        </div>
+        <div class="encore">
+          <button class="btn" id="encore-btn" type="button">І це все?</button>
         </div>
     </div>
   </main>

@@ -6,11 +6,9 @@
 
   const CODE_API = "https://code-check.mogch-official.workers.dev/";
 
-  const COMPLETED_API = "https://software-mist-spy.mogch-official.workers.dev/v1/completed";
-  const COMPLETED_POLL_MS = 5000;
-
   const MSG_CHECKING = "Перевіряю…";
   const MSG_WRONG = "Це не той код. Спробуйте ще раз.";
+  const MSG_WRONG_ID = "Такого ID немає. Перевірте, чи скопіювали його повністю.";
   const MSG_NETWORK = "Не вдалося зв’язатися з сервером. Спробуйте ще раз.";
 
   const CHECKPOINT_KEY = "storyCheckpoint";
@@ -65,7 +63,6 @@
       finished = true;
       store.clear();
     }
-    if (el.id === "game-block") startWatchingGame();
   }
 
   function setupObserver() {
@@ -168,45 +165,6 @@
     if (btn) btn.hidden = true;
   }
 
-  let watching = false;
-  async function isGameCompleted() {
-    try {
-      const res = await fetch(COMPLETED_API, { cache: "no-store" });
-      if (!res.ok) return false;
-      const data = await res.json();
-      return !!data && data.is_game_completed === true;
-    } catch (err) {
-      return false;
-    }
-  }
-
-  function startWatchingGame() {
-    if (watching) return;
-    watching = true;
-
-    const btn = $("dream-continue");
-    if (!COMPLETED_API) {
-      if (btn) btn.hidden = false;
-      return;
-    }
-
-    let timer = 0;
-    const stop = () => {
-      clearInterval(timer);
-      document.removeEventListener("visibilitychange", onVisible);
-    };
-    const tick = async () => {
-      if (!$("sleep-dream").hidden) { stop(); return; }
-      if (document.hidden) return;
-      if (await isGameCompleted()) { stop(); revealDream(); }
-    };
-    const onVisible = () => { if (!document.hidden) tick(); };
-
-    document.addEventListener("visibilitychange", onVisible);
-    timer = setInterval(tick, COMPLETED_POLL_MS);
-    tick();
-  }
-
   function setupGame() {
     const link = $("game-link");
     if (link) {
@@ -216,7 +174,56 @@
       });
     }
     const btn = $("dream-continue");
-    if (btn) btn.addEventListener("click", revealDream);
+
+    const box = $("id-box");
+    const input = $("id-input");
+    const submitBtn = $("id-submit");
+    const msg = $("id-msg");
+    if (!btn || !box || !input || !submitBtn || !msg) return;
+
+    btn.addEventListener("click", () => {
+      btn.hidden = true;
+      box.hidden = false;
+      input.focus();
+    });
+
+    let busy = false;
+
+    function say(text, isError) {
+      msg.textContent = text;
+      msg.classList.toggle("error", !!isError);
+    }
+
+    async function submit() {
+      // приймаємо і сам ID, і весь рядок playerId="..."
+      const id = input.value.replace(/(playerId|yourId)\s*=/i, "").replace(/["'\s]/g, "");
+      if (!id || busy) return;
+      busy = true;
+      submitBtn.disabled = true;
+      say(MSG_CHECKING, false);
+      try {
+        const res = await fetch(CODE_API, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id }),
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        if (data && data.valid === true) { say(""); revealDream(); }
+        else if (data && data.valid === false) say(MSG_WRONG_ID, true);
+        else say(MSG_NETWORK, true);
+      } catch (err) {
+        say(MSG_NETWORK, true);
+      } finally {
+        busy = false;
+        submitBtn.disabled = false;
+      }
+    }
+
+    submitBtn.addEventListener("click", submit);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); submit(); }
+    });
   }
 
   function setupCode() {
@@ -360,8 +367,6 @@
       if (state.dream) {
         document.querySelectorAll('[data-gone="game"]').forEach((el) => { el.hidden = true; });
         open("sleep-dream");
-      } else {
-        startWatchingGame();
       }
       if (state.code) {
         $("code-box").classList.add("done");
